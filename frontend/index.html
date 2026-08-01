@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Revision Register</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@400;600;700&family=Courier+Prime:wght@400;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="register">
+
+  <!-- Cover / masthead -->
+  <header class="cover">
+    <div class="cover-perforation" aria-hidden="true"></div>
+    <div class="cover-top">
+      <span class="cover-label">Register No.</span>
+      <span class="cover-regno" id="regNo">RR-000000</span>
+    </div>
+    <h1 class="cover-title">Revision Register</h1>
+    <p class="cover-sub">A ledger of what you know, and what you're about to forget.</p>
+
+    <div class="cover-fields">
+      <div class="field">
+        <label for="holderName">Account holder</label>
+        <input type="text" id="holderName" placeholder="Your name" maxlength="40">
+      </div>
+      <div class="field">
+        <label for="examDate">Target exam date</label>
+        <input type="date" id="examDate">
+      </div>
+    </div>
+    <p class="cover-countdown" id="countdown"></p>
+  </header>
+
+  <!-- Summary strip -->
+  <section class="summary-strip" id="summaryStrip">
+    <div class="summary-item">
+      <span class="summary-value" id="statTotal">0</span>
+      <span class="summary-key">Total entries</span>
+    </div>
+    <div class="summary-item summary-item--due">
+      <span class="summary-value" id="statDue">0</span>
+      <span class="summary-key">Due today</span>
+    </div>
+    <div class="summary-item">
+      <span class="summary-value" id="statReadiness">0%</span>
+      <span class="summary-key">Readiness</span>
+    </div>
+  </section>
+
+  <!-- New entry -->
+  <section class="new-entry">
+    <h2 class="section-title">New entry</h2>
+    <form id="addForm" class="add-form">
+      <input type="text" id="subjectInput" placeholder="Subject — e.g. Quant" required maxlength="40">
+      <input type="text" id="topicInput" placeholder="Topic — e.g. Time & Work" required maxlength="60">
+      <button type="submit" class="btn btn--deposit">+ Add to register</button>
+    </form>
+  </section>
+
+  <!-- Today's due list -->
+  <section class="today-section">
+    <h2 class="section-title">Due today <span class="section-count" id="dueCount"></span></h2>
+    <div id="todayList" class="ledger" data-empty-text="Nothing due. Add entries above, or come back tomorrow."></div>
+  </section>
+
+  <!-- Full register -->
+  <section class="all-section">
+    <h2 class="section-title">Full register</h2>
+    <div class="ledger-head">
+      <span>Subject / Topic</span>
+      <span>Box</span>
+      <span>Last revised</span>
+      <span>Next due</span>
+      <span></span>
+    </div>
+    <div id="allList" class="ledger" data-empty-text="Register is empty. Add your first topic above."></div>
+  </section>
+
+  <footer class="register-footer">
+    <p>Leitner box scheduling — no AI, just five boxes and a calendar.</p>
+  </footer>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

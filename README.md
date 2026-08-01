@@ -50,10 +50,7 @@ study-planner/
 │   ├── style.css
 │   └── script.js
 └── README.md
-```
 
-## Deploy
 
-Ready to deploy as-is (gunicorn is already in requirements.txt) — works on
-Render, Railway, or PythonAnywhere. Come back and I'll walk you through it
-step by step, then we'll push it to GitHub.
+
+
